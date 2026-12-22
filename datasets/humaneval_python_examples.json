@@ -1,0 +1,82 @@
+{
+  "dataset_info": {
+    "name": "HumanEval-Style Python Evaluation Examples (Curated Local Subset)",
+    "note": "Curated function-level Python evaluation problems inspired by HumanEval patterns with stdin/stdout test harnesses for sandboxed Judge0 evaluation."
+  },
+  "items": [
+    {
+      "external_id": "he_py_001",
+      "language_slug": "python",
+      "topic_slug": "strings",
+      "question_type": "coding",
+      "difficulty": "beginner",
+      "source": "humaneval_curated",
+      "title": "Palindrome Check",
+      "prompt": "Write a function is_palindrome(s) that returns True if string s reads the same forwards and backwards (ignoring case and spaces), else False. Read s from stdin and print True or False.",
+      "starter_code": "def is_palindrome(s: str) -> bool:\n    # Return True if s is a palindrome ignoring case and spaces\n    pass\n\nprint(is_palindrome(input()))\n",
+      "correct_answer": "def is_palindrome(s: str) -> bool:\n    cleaned = ''.join(ch.lower() for ch in s if ch != ' ')\n    return cleaned == cleaned[::-1]\n\nprint(is_palindrome(input()))",
+      "explanation": "Normalize case and strip spaces, then compare the cleaned string to its reverse cleaned[::-1].",
+      "hints": ["Ignore spaces and uppercase letters.", "Python slice s[::-1] reverses a string."],
+      "test_cases": [
+        {"stdin": "Race Car\n", "expected_output": "True"},
+        {"stdin": "hello\n", "expected_output": "False"},
+        {"stdin": "madam\n", "expected_output": "True"}
+      ]
+    },
+    {
+      "external_id": "he_py_002",
+      "language_slug": "python",
+      "topic_slug": "lists-arrays",
+      "question_type": "coding",
+      "difficulty": "intermediate",
+      "source": "humaneval_curated",
+      "title": "Remove Duplicates Preserving Order",
+      "prompt": "Write a function unique_ordered(nums) that returns a list with duplicates removed while preserving the first-seen order. Read space-separated ints from stdin and print space-separated unique ints.",
+      "starter_code": "def unique_ordered(nums):\n    # Preserve first-seen order\n    pass\n\nnums = list(map(int, input().split()))\nprint(' '.join(map(str, unique_ordered(nums))))\n",
+      "correct_answer": "def unique_ordered(nums):\n    seen = set()\n    out = []\n    for n in nums:\n        if n not in seen:\n            seen.add(n)\n            out.append(n)\n    return out\n\nnums = list(map(int, input().split()))\nprint(' '.join(map(str, unique_ordered(nums))))",
+      "explanation": "Tracking seen values in a set gives O(1) lookup while appending to out preserves order in O(n) total time.",
+      "hints": ["Avoid mutating the list while looping over it.", "Combine a set (for fast lookup) with a result list."],
+      "test_cases": [
+        {"stdin": "1 2 3 2 4 1 5\n", "expected_output": "1 2 3 4 5"},
+        {"stdin": "4 4 4\n", "expected_output": "4"}
+      ]
+    },
+    {
+      "external_id": "he_py_003",
+      "language_slug": "python",
+      "topic_slug": "dsa",
+      "question_type": "coding",
+      "difficulty": "intermediate",
+      "source": "humaneval_curated",
+      "title": "Valid Parentheses",
+      "prompt": "Write a function is_valid_parens(s) that returns True if brackets (), {}, [] are properly opened and closed in the right order. Read s from stdin and print True or False.",
+      "starter_code": "def is_valid_parens(s: str) -> bool:\n    # Use a stack\n    pass\n\nprint(is_valid_parens(input().strip()))\n",
+      "correct_answer": "def is_valid_parens(s: str) -> bool:\n    stack = []\n    pairs = {')': '(', ']': '[', '}': '{'}\n    for ch in s:\n        if ch in '([{':\n            stack.append(ch)\n        elif ch in pairs:\n            if not stack or stack.pop() != pairs[ch]:\n                return False\n    return len(stack) == 0\n\nprint(is_valid_parens(input().strip()))",
+      "explanation": "Push opening brackets onto a stack; on each closing bracket verify the stack is non-empty and its top matches.",
+      "hints": ["A list with append() and pop() works as a LIFO stack.", "At the end, the stack must be empty."],
+      "test_cases": [
+        {"stdin": "({[]})\n", "expected_output": "True"},
+        {"stdin": "([)]\n", "expected_output": "False"},
+        {"stdin": "(((\n", "expected_output": "False"}
+      ]
+    },
+    {
+      "external_id": "he_py_004",
+      "language_slug": "python",
+      "topic_slug": "dsa",
+      "question_type": "coding",
+      "difficulty": "advanced",
+      "source": "humaneval_curated",
+      "title": "Binary Search Index",
+      "prompt": "Line 1 has sorted space-separated integers. Line 2 has a target integer. Print the 0-based index of target using binary search, or -1 if not found.",
+      "starter_code": "def binary_search(nums, target):\n    lo, hi = 0, len(nums) - 1\n    # Implement binary search\n    return -1\n\nnums = list(map(int, input().split()))\ntarget = int(input())\nprint(binary_search(nums, target))\n",
+      "correct_answer": "def binary_search(nums, target):\n    lo, hi = 0, len(nums) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if nums[mid] == target:\n            return mid\n        if nums[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return -1\n\nnums = list(map(int, input().split()))\ntarget = int(input())\nprint(binary_search(nums, target))",
+      "explanation": "Binary search halves the search interval every step, achieving O(log n) time complexity.",
+      "hints": ["Loop condition should be lo <= hi.", "Always move lo to mid + 1 or hi to mid - 1 to avoid infinite loops."],
+      "test_cases": [
+        {"stdin": "1 3 5 7 9\n7\n", "expected_output": "3"},
+        {"stdin": "1 3 5 7 9\n4\n", "expected_output": "-1"}
+      ]
+    }
+  ]
+}

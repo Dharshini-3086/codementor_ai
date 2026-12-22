@@ -1,0 +1,427 @@
+{
+  "dataset_info": {
+    "name": "CodeMentor AI Multi-Language Curated Question Bank",
+    "note": "Covers Python, Java, C, C++, and JavaScript across MCQ, predict_output, find_error, and coding question types."
+  },
+  "items": [
+    {
+      "external_id": "cur_py_var_01",
+      "language_slug": "python",
+      "topic_slug": "variables-data-types",
+      "question_type": "mcq",
+      "difficulty": "beginner",
+      "source": "curated",
+      "title": "Python Type of input()",
+      "prompt": "What data type does Python's built-in input() function always return?",
+      "options": ["int", "str", "float", "Depends on what the user types"],
+      "correct_answer": "str",
+      "explanation": "input() always returns a string (str). Convert explicitly with int() or float() when doing math.",
+      "hints": ["Think about why int(input()) is commonly written."]
+    },
+    {
+      "external_id": "cur_py_loop_01",
+      "language_slug": "python",
+      "topic_slug": "loops",
+      "question_type": "predict_output",
+      "difficulty": "beginner",
+      "source": "curated",
+      "title": "Nested Loop Iteration Count",
+      "prompt": "What does this Python snippet print?",
+      "code_snippet": "count = 0\nfor i in range(3):\n    for j in range(2):\n        count += 1\nprint(count)",
+      "options": ["3", "5", "6", "9"],
+      "correct_answer": "6",
+      "explanation": "The outer loop runs 3 times (i=0,1,2) and for each outer step the inner loop runs 2 times (j=0,1), so 3 * 2 = 6.",
+      "hints": ["Multiply outer iterations by inner iterations."]
+    },
+    {
+      "external_id": "cur_py_loop_02",
+      "language_slug": "python",
+      "topic_slug": "loops",
+      "question_type": "find_error",
+      "difficulty": "beginner",
+      "source": "curated",
+      "title": "Off-by-One in range()",
+      "prompt": "This code should print numbers 1 through 5, but it stops at 4. What is the fix?",
+      "code_snippet": "for i in range(1, 5):\n    print(i)",
+      "options": [
+        "Change range(1, 5) to range(1, 6)",
+        "Change range(1, 5) to range(0, 5)",
+        "Change print(i) to print(i + 1)",
+        "Use a while i < 5 loop"
+      ],
+      "correct_answer": "Change range(1, 5) to range(1, 6)",
+      "explanation": "range(start, stop) excludes stop, so range(1, 6) yields 1, 2, 3, 4, 5.",
+      "hints": ["In Python, range's upper bound is exclusive."]
+    },
+    {
+      "external_id": "cur_py_loop_03",
+      "language_slug": "python",
+      "topic_slug": "loops",
+      "question_type": "mcq",
+      "difficulty": "intermediate",
+      "source": "curated",
+      "title": "break Inside Nested Loops",
+      "prompt": "What happens when a break statement executes inside an inner loop of a nested loop?",
+      "options": [
+        "It exits only the inner loop",
+        "It exits both outer and inner loops",
+        "It skips to the next iteration of the outer loop",
+        "It raises a SyntaxError"
+      ],
+      "correct_answer": "It exits only the inner loop",
+      "explanation": "break always terminates only the nearest enclosing loop.",
+      "hints": ["Think about which loop directly encloses the break keyword."]
+    },
+    {
+      "external_id": "cur_py_func_01",
+      "language_slug": "python",
+      "topic_slug": "functions",
+      "question_type": "predict_output",
+      "difficulty": "beginner",
+      "source": "curated",
+      "title": "Function Without Return",
+      "prompt": "What is printed by this Python code?",
+      "code_snippet": "def add(a, b):\n    c = a + b\n\nresult = add(2, 3)\nprint(result)",
+      "options": ["5", "None", "0", "Error"],
+      "correct_answer": "None",
+      "explanation": "Functions without an explicit return statement automatically return None.",
+      "hints": ["Look closely: is there a return statement inside add()?"]
+    },
+    {
+      "external_id": "cur_py_dict_01",
+      "language_slug": "python",
+      "topic_slug": "dictionaries",
+      "question_type": "find_error",
+      "difficulty": "intermediate",
+      "source": "curated",
+      "title": "Safe Dictionary Access",
+      "prompt": "This code crashes with KeyError when 'age' is missing. Which change fixes it safely?",
+      "code_snippet": "user = {'name': 'Ana'}\nprint(user['age'])",
+      "options": [
+        "print(user.get('age', 'Unknown'))",
+        "print(user.find('age'))",
+        "print(user('age'))",
+        "print(user.key('age'))"
+      ],
+      "correct_answer": "print(user.get('age', 'Unknown'))",
+      "explanation": "dict.get(key, default) returns the default value instead of raising KeyError.",
+      "hints": ["Dictionaries provide a safe lookup method with a default value."]
+    },
+    {
+      "external_id": "cur_py_oop_01",
+      "language_slug": "python",
+      "topic_slug": "oop",
+      "question_type": "mcq",
+      "difficulty": "intermediate",
+      "source": "curated",
+      "title": "Role of self in Methods",
+      "prompt": "What does the first parameter 'self' represent in a Python instance method?",
+      "options": [
+        "The class blueprint itself",
+        "The specific object instance on which the method was called",
+        "A global variable",
+        "The parent class"
+      ],
+      "correct_answer": "The specific object instance on which the method was called",
+      "explanation": "Python automatically passes the object instance as the first argument to instance methods.",
+      "hints": ["When calling obj.method(), Python effectively calls Class.method(obj)."]
+    },
+
+    {
+      "external_id": "cur_java_var_01",
+      "language_slug": "java",
+      "topic_slug": "variables-data-types",
+      "question_type": "predict_output",
+      "difficulty": "beginner",
+      "source": "curated",
+      "title": "Integer Division in Java",
+      "prompt": "What does this Java code print?",
+      "code_snippet": "int a = 5;\nint b = 2;\nSystem.out.println(a / b);",
+      "options": ["2.5", "2", "3", "Compilation error"],
+      "correct_answer": "2",
+      "explanation": "Dividing two int values in Java performs integer division and truncates the fractional part.",
+      "hints": ["Both operands have type int."]
+    },
+    {
+      "external_id": "cur_java_cond_01",
+      "language_slug": "java",
+      "topic_slug": "conditionals",
+      "question_type": "find_error",
+      "difficulty": "beginner",
+      "source": "curated",
+      "title": "Comparing Strings in Java",
+      "prompt": "Comparing two Strings with == can return false even when their characters match. What should be used instead?",
+      "code_snippet": "if (input == \"yes\") {\n    System.out.println(\"Accepted\");\n}",
+      "options": [
+        "input.equals(\"yes\")",
+        "input === \"yes\"",
+        "input.compare(\"yes\")",
+        "input.match(\"yes\")"
+      ],
+      "correct_answer": "input.equals(\"yes\")",
+      "explanation": "== compares object references, whereas .equals() compares the actual string contents.",
+      "hints": ["String is a reference type in Java."]
+    },
+    {
+      "external_id": "cur_java_loop_01",
+      "language_slug": "java",
+      "topic_slug": "loops",
+      "question_type": "predict_output",
+      "difficulty": "beginner",
+      "source": "curated",
+      "title": "do-while Execution Guarantee",
+      "prompt": "How many times does the loop body execute?",
+      "code_snippet": "int x = 10;\ndo {\n    System.out.println(x);\n    x++;\n} while (x < 5);",
+      "options": ["0", "1", "5", "Infinite loop"],
+      "correct_answer": "1",
+      "explanation": "A do-while loop checks its condition after running the body, so it always executes at least once.",
+      "hints": ["Look at where the while condition sits."]
+    },
+    {
+      "external_id": "cur_java_oop_01",
+      "language_slug": "java",
+      "topic_slug": "oop",
+      "question_type": "mcq",
+      "difficulty": "intermediate",
+      "source": "curated",
+      "title": "Java Interface vs Abstract Class",
+      "prompt": "How many interfaces can a single Java class implement?",
+      "options": ["Only 1", "At most 2", "Multiple (no practical limit)", "Zero"],
+      "correct_answer": "Multiple (no practical limit)",
+      "explanation": "Java supports single class inheritance (extends) but multiple interface implementation (implements).",
+      "hints": ["Think about why Java introduced interfaces."]
+    },
+    {
+      "external_id": "cur_java_code_01",
+      "language_slug": "java",
+      "topic_slug": "loops",
+      "question_type": "coding",
+      "difficulty": "beginner",
+      "source": "curated",
+      "title": "Sum 1 to N in Java",
+      "prompt": "Read integer N from stdin and print the sum of integers from 1 to N.",
+      "starter_code": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        // Compute and print sum 1..n\n    }\n}\n",
+      "correct_answer": "import java.util.Scanner;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        long sum = 0;\n        for (int i = 1; i <= n; i++) sum += i;\n        System.out.println(sum);\n    }\n}",
+      "explanation": "Use a for loop from 1 to n inclusive and accumulate into a sum variable.",
+      "hints": ["Remember to use i <= n to include n."],
+      "test_cases": [
+        {"stdin": "5\n", "expected_output": "15"},
+        {"stdin": "10\n", "expected_output": "55"}
+      ]
+    },
+
+    {
+      "external_id": "cur_c_var_01",
+      "language_slug": "c",
+      "topic_slug": "variables-data-types",
+      "question_type": "find_error",
+      "difficulty": "beginner",
+      "source": "curated",
+      "title": "printf Format Specifier",
+      "prompt": "Which format specifier correctly prints a double or float value in C printf()?",
+      "options": ["%d", "%f", "%c", "%s"],
+      "correct_answer": "%f",
+      "explanation": "%d is for int, %f is for floating-point values, %c is for char, and %s is for null-terminated strings.",
+      "hints": ["Match the letter to 'float'."]
+    },
+    {
+      "external_id": "cur_c_ptr_01",
+      "language_slug": "c",
+      "topic_slug": "pointers",
+      "question_type": "predict_output",
+      "difficulty": "intermediate",
+      "source": "curated",
+      "title": "Dereferencing a Pointer",
+      "prompt": "What does this C snippet print?",
+      "code_snippet": "int x = 10;\nint *p = &x;\n*p = 25;\nprintf(\"%d\", x);",
+      "options": ["10", "25", "Memory address of x", "Compilation error"],
+      "correct_answer": "25",
+      "explanation": "p stores the address of x, so assigning *p = 25 modifies x indirectly.",
+      "hints": ["*p means 'the value stored at the address inside p'."]
+    },
+    {
+      "external_id": "cur_c_str_01",
+      "language_slug": "c",
+      "topic_slug": "strings",
+      "question_type": "mcq",
+      "difficulty": "beginner",
+      "source": "curated",
+      "title": "Null Terminator in C Strings",
+      "prompt": "How many bytes are required to store the C string \"Hi\"?",
+      "options": ["2", "3", "4", "Depends on compiler"],
+      "correct_answer": "3",
+      "explanation": "C strings end with the null terminator '\\0', so \"Hi\" needs 'H', 'i', and '\\0' (3 bytes).",
+      "hints": ["Don't forget the hidden end-of-string character."]
+    },
+    {
+      "external_id": "cur_c_code_01",
+      "language_slug": "c",
+      "topic_slug": "loops",
+      "question_type": "coding",
+      "difficulty": "beginner",
+      "source": "curated",
+      "title": "Sum 1 to N in C",
+      "prompt": "Read integer N from stdin and print the sum of integers from 1 to N.",
+      "starter_code": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1) return 1;\n    // Compute and print sum 1..n\n    return 0;\n}\n",
+      "correct_answer": "#include <stdio.h>\nint main(void) {\n    int n; if (scanf(\"%d\", &n) != 1) return 1;\n    long sum = 0;\n    for (int i = 1; i <= n; i++) sum += i;\n    printf(\"%ld\\n\", sum);\n    return 0;\n}",
+      "explanation": "Loop from 1 to n and print the accumulated total with %ld.",
+      "hints": ["Always pass &n to scanf()."],
+      "test_cases": [
+        {"stdin": "5\n", "expected_output": "15"},
+        {"stdin": "10\n", "expected_output": "55"}
+      ]
+    },
+
+    {
+      "external_id": "cur_cpp_ref_01",
+      "language_slug": "cpp",
+      "topic_slug": "functions",
+      "question_type": "predict_output",
+      "difficulty": "beginner",
+      "source": "curated",
+      "title": "Pass by Reference in C++",
+      "prompt": "What does this C++ program print?",
+      "code_snippet": "void bump(int& v) { v += 5; }\nint main() {\n    int a = 7;\n    bump(a);\n    std::cout << a;\n}",
+      "options": ["7", "12", "5", "Compilation error"],
+      "correct_answer": "12",
+      "explanation": "int& binds v as an alias to a, so modifying v directly updates a.",
+      "hints": ["Notice the & in the parameter type."]
+    },
+    {
+      "external_id": "cur_cpp_stl_01",
+      "language_slug": "cpp",
+      "topic_slug": "stl",
+      "question_type": "mcq",
+      "difficulty": "intermediate",
+      "source": "curated",
+      "title": "Average Lookup in unordered_map",
+      "prompt": "What is the average time complexity of lookup in std::unordered_map?",
+      "options": ["O(1)", "O(log n)", "O(n)", "O(n log n)"],
+      "correct_answer": "O(1)",
+      "explanation": "std::unordered_map is a hash table with O(1) average lookup (unlike std::map which is a balanced tree with O(log n)).",
+      "hints": ["Think hash table vs balanced BST."]
+    },
+    {
+      "external_id": "cur_cpp_vec_01",
+      "language_slug": "cpp",
+      "topic_slug": "vectors-arrays",
+      "question_type": "find_error",
+      "difficulty": "beginner",
+      "source": "curated",
+      "title": "Safe Vector Indexing",
+      "prompt": "Which vector method checks bounds and throws std::out_of_range on an invalid index?",
+      "options": ["v[i]", "v.at(i)", "v.get(i)", "v.front(i)"],
+      "correct_answer": "v.at(i)",
+      "explanation": "v[i] skips bounds checking (undefined behavior out of range), whereas v.at(i) checks bounds safely.",
+      "hints": ["It is a short two-letter method name."]
+    },
+    {
+      "external_id": "cur_cpp_code_01",
+      "language_slug": "cpp",
+      "topic_slug": "loops",
+      "question_type": "coding",
+      "difficulty": "beginner",
+      "source": "curated",
+      "title": "Sum 1 to N in C++",
+      "prompt": "Read integer N from stdin and print the sum of integers from 1 to N.",
+      "starter_code": "#include <iostream>\n\nint main() {\n    int n;\n    std::cin >> n;\n    // Compute and print sum 1..n\n    return 0;\n}\n",
+      "correct_answer": "#include <iostream>\nint main() {\n    int n; std::cin >> n;\n    long long sum = 0;\n    for (int i = 1; i <= n; ++i) sum += i;\n    std::cout << sum << std::endl;\n    return 0;\n}",
+      "explanation": "Accumulate values from 1 to n into a long long and print with std::cout.",
+      "hints": ["Use long long to avoid overflow on larger N."],
+      "test_cases": [
+        {"stdin": "5\n", "expected_output": "15"},
+        {"stdin": "10\n", "expected_output": "55"}
+      ]
+    },
+
+    {
+      "external_id": "cur_js_op_01",
+      "language_slug": "javascript",
+      "topic_slug": "operators",
+      "question_type": "predict_output",
+      "difficulty": "beginner",
+      "source": "curated",
+      "title": "Strict vs Loose Equality",
+      "prompt": "What does console.log(5 == '5', 5 === '5') output?",
+      "options": ["true true", "true false", "false false", "false true"],
+      "correct_answer": "true false",
+      "explanation": "== performs type coercion so 5 == '5' is true; === checks both value and type so 5 === '5' is false.",
+      "hints": ["Always prefer === in JavaScript to prevent coercion surprises."]
+    },
+    {
+      "external_id": "cur_js_var_01",
+      "language_slug": "javascript",
+      "topic_slug": "variables-data-types",
+      "question_type": "mcq",
+      "difficulty": "beginner",
+      "source": "curated",
+      "title": "let vs const",
+      "prompt": "When should you prefer const over let in modern JavaScript?",
+      "options": [
+        "Whenever the variable identifier will not be reassigned",
+        "Only for primitive numbers",
+        "Never, because objects inside const cannot be mutated",
+        "Only inside global scope"
+      ],
+      "correct_answer": "Whenever the variable identifier will not be reassigned",
+      "explanation": "const prevents reassignment of the binding and communicates intent clearly (object properties can still be modified).",
+      "hints": ["const locks the binding, not the inner contents of objects/arrays."]
+    },
+    {
+      "external_id": "cur_js_arr_01",
+      "language_slug": "javascript",
+      "topic_slug": "arrays",
+      "question_type": "find_error",
+      "difficulty": "beginner",
+      "source": "curated",
+      "title": "Returning Inside map()",
+      "prompt": "Why does [1, 2, 3].map(n => { n * 2 }) return [undefined, undefined, undefined]?",
+      "options": [
+        "Arrow functions with curly braces need an explicit return statement",
+        "map() only works on strings",
+        "n * 2 is invalid syntax",
+        "It should use forEach() instead"
+      ],
+      "correct_answer": "Arrow functions with curly braces need an explicit return statement",
+      "explanation": "Curly braces create a function block; either add 'return n * 2;' or omit braces: n => n * 2.",
+      "hints": ["Compare n => n * 2 vs n => { n * 2 }."]
+    },
+    {
+      "external_id": "cur_js_async_01",
+      "language_slug": "javascript",
+      "topic_slug": "async-js",
+      "question_type": "mcq",
+      "difficulty": "intermediate",
+      "source": "curated",
+      "title": "Using await in JavaScript",
+      "prompt": "Where can the await keyword normally be used?",
+      "options": [
+        "Inside an async function (or top-level ES module)",
+        "Inside any regular synchronous function",
+        "Only inside a for loop",
+        "Only inside JSON.parse"
+      ],
+      "correct_answer": "Inside an async function (or top-level ES module)",
+      "explanation": "await pauses execution until a Promise settles and must be inside an async function (or ES module top level).",
+      "hints": ["Look at the function modifier required before using await."]
+    },
+    {
+      "external_id": "cur_js_code_01",
+      "language_slug": "javascript",
+      "topic_slug": "arrays",
+      "question_type": "coding",
+      "difficulty": "beginner",
+      "source": "curated",
+      "title": "Sum Even Numbers in JS",
+      "prompt": "Read a line of space-separated integers from stdin and print the sum of the even numbers.",
+      "starter_code": "const fs = require('fs');\nconst nums = fs.readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\n// Filter even numbers and sum them\n",
+      "correct_answer": "const fs = require('fs');\nconst nums = fs.readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst sum = nums.filter(n => n % 2 === 0).reduce((a, b) => a + b, 0);\nconsole.log(sum);",
+      "explanation": "Chain .filter() to keep even values and .reduce() starting at 0 to compute the sum.",
+      "hints": ["Pass 0 as the initial value to reduce()."],
+      "test_cases": [
+        {"stdin": "1 2 3 4 5 6\n", "expected_output": "12"},
+        {"stdin": "1 3 5\n", "expected_output": "0"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "dataset_info": {
+    "name": "MBPP-Style Beginner Python Exercises (Curated Local Subset)",
+    "note": "Curated beginner Python coding exercises inspired by MBPP problem patterns, formatted with stdin/stdout test cases for Judge0 evaluation. For the full benchmark, download google-research-datasets/mbpp via Hugging Face datasets."
+  },
+  "items": [
+    {
+      "external_id": "mbpp_py_001",
+      "language_slug": "python",
+      "topic_slug": "variables-data-types",
+      "question_type": "coding",
+      "difficulty": "beginner",
+      "source": "mbpp_curated",
+      "title": "Celsius to Fahrenheit Converter",
+      "prompt": "Read a temperature in Celsius (float) from stdin and print the temperature in Fahrenheit rounded to 2 decimal places. Formula: F = (C * 9 / 5) + 32.",
+      "starter_code": "c = float(input())\n# Compute Fahrenheit and print rounded to 2 decimal places\n",
+      "correct_answer": "c = float(input())\nprint(f\"{(c * 9 / 5) + 32:.2f}\")",
+      "explanation": "Use float() to parse numeric input, apply the formula, and format with :.2f.",
+      "hints": ["Remember input() returns a string.", "Use f-string formatting like f\"{val:.2f}\"."],
+      "test_cases": [
+        {"stdin": "0\n", "expected_output": "32.00"},
+        {"stdin": "100\n", "expected_output": "212.00"},
+        {"stdin": "37\n", "expected_output": "98.60"}
+      ]
+    },
+    {
+      "external_id": "mbpp_py_002",
+      "language_slug": "python",
+      "topic_slug": "conditionals",
+      "question_type": "coding",
+      "difficulty": "beginner",
+      "source": "mbpp_curated",
+      "title": "Check Leap Year",
+      "prompt": "Read a year integer from stdin. Print 'YES' if it is a leap year, otherwise print 'NO'. A year is a leap year if divisible by 400, OR divisible by 4 and not divisible by 100.",
+      "starter_code": "year = int(input())\n# Write your condition here\n",
+      "correct_answer": "year = int(input())\nif (year % 400 == 0) or (year % 4 == 0 and year % 100 != 0):\n    print('YES')\nelse:\n    print('NO')",
+      "explanation": "Combine modulo checks carefully using parentheses to handle century years like 1900 and 2000.",
+      "hints": ["Test 1900 (NO) and 2000 (YES) mentally.", "Use % to check divisibility."],
+      "test_cases": [
+        {"stdin": "2024\n", "expected_output": "YES"},
+        {"stdin": "1900\n", "expected_output": "NO"},
+        {"stdin": "2000\n", "expected_output": "YES"}
+      ]
+    },
+    {
+      "external_id": "mbpp_py_003",
+      "language_slug": "python",
+      "topic_slug": "loops",
+      "question_type": "coding",
+      "difficulty": "beginner",
+      "source": "mbpp_curated",
+      "title": "Sum of Even Numbers up to N",
+      "prompt": "Read a positive integer N from stdin and print the sum of all even integers from 1 to N inclusive.",
+      "starter_code": "n = int(input())\ntotal = 0\n# Loop through numbers and accumulate evens\nprint(total)\n",
+      "correct_answer": "n = int(input())\nprint(sum(i for i in range(2, n + 1, 2)))",
+      "explanation": "Remember range(2, n + 1, 2) stops BEFORE n + 1, so N itself is included when even.",
+      "hints": ["Use range(1, n + 1) or step by 2.", "Check i % 2 == 0 if iterating by 1."],
+      "test_cases": [
+        {"stdin": "10\n", "expected_output": "30"},
+        {"stdin": "5\n", "expected_output": "6"},
+        {"stdin": "1\n", "expected_output": "0"}
+      ]
+    },
+    {
+      "external_id": "mbpp_py_004",
+      "language_slug": "python",
+      "topic_slug": "loops",
+      "question_type": "coding",
+      "difficulty": "intermediate",
+      "source": "mbpp_curated",
+      "title": "Right Triangle Star Pattern (Nested Loops)",
+      "prompt": "Read an integer N from stdin and print a right-aligned triangle of stars with N rows. Row i (1-indexed) should contain i '*' characters with no extra spaces.",
+      "starter_code": "n = int(input())\n# Use nested loops to print each row\n",
+      "correct_answer": "n = int(input())\nfor i in range(1, n + 1):\n    line = ''\n    for j in range(i):\n        line += '*'\n    print(line)",
+      "explanation": "The outer loop controls the row number (1..N) and the inner loop builds exactly i stars for that row.",
+      "hints": ["Outer loop: for i in range(1, n + 1)", "Inner loop should run i times, not n times."],
+      "test_cases": [
+        {"stdin": "3\n", "expected_output": "*\n**\n***"},
+        {"stdin": "1\n", "expected_output": "*"}
+      ]
+    },
+    {
+      "external_id": "mbpp_py_005",
+      "language_slug": "python",
+      "topic_slug": "functions",
+      "question_type": "coding",
+      "difficulty": "beginner",
+      "source": "mbpp_curated",
+      "title": "Factorial Function",
+      "prompt": "Implement a function factorial(n) that returns n!. Read n from stdin and print factorial(n).",
+      "starter_code": "def factorial(n):\n    # Return n!\n    pass\n\nn = int(input())\nprint(factorial(n))\n",
+      "correct_answer": "def factorial(n):\n    result = 1\n    for i in range(2, n + 1):\n        result *= i\n    return result\n\nn = int(input())\nprint(factorial(n))",
+      "explanation": "Initialize result to 1 (handles n=0 and n=1 automatically), then multiply by 2..n.",
+      "hints": ["0! is defined as 1.", "Make sure your function returns the value instead of only printing it."],
+      "test_cases": [
+        {"stdin": "0\n", "expected_output": "1"},
+        {"stdin": "5\n", "expected_output": "120"},
+        {"stdin": "6\n", "expected_output": "720"}
+      ]
+    },
+    {
+      "external_id": "mbpp_py_006",
+      "language_slug": "python",
+      "topic_slug": "lists-arrays",
+      "question_type": "coding",
+      "difficulty": "beginner",
+      "source": "mbpp_curated",
+      "title": "Second Largest Unique Number",
+      "prompt": "Read a line of space-separated integers and print the second largest UNIQUE integer.",
+      "starter_code": "nums = list(map(int, input().split()))\n# Find and print the second largest unique value\n",
+      "correct_answer": "nums = sorted(set(map(int, input().split())))\nprint(nums[-2])",
+      "explanation": "Converting to a set removes duplicates before sorting so repeated maximum values do not hide the second largest.",
+      "hints": ["What happens on input '5 5 3' if you don't deduplicate?", "Try set() then sorted()."],
+      "test_cases": [
+        {"stdin": "10 20 20 4 45 99\n", "expected_output": "45"},
+        {"stdin": "5 5 3\n", "expected_output": "3"}
+      ]
+    },
+    {
+      "external_id": "mbpp_py_007",
+      "language_slug": "python",
+      "topic_slug": "strings",
+      "question_type": "coding",
+      "difficulty": "beginner",
+      "source": "mbpp_curated",
+      "title": "Count Vowels in a String",
+      "prompt": "Read a line of text from stdin and print the count of English vowels (a, e, i, o, u), case-insensitive.",
+      "starter_code": "text = input()\n# Count vowels ignoring case\n",
+      "correct_answer": "text = input().lower()\nprint(sum(1 for ch in text if ch in 'aeiou'))",
+      "explanation": "Lowercasing first simplifies membership testing against 'aeiou'.",
+      "hints": ["Use .lower() before checking each character.", "Check membership with ch in 'aeiou'."],
+      "test_cases": [
+        {"stdin": "Hello World\n", "expected_output": "3"},
+        {"stdin": "AEIOU\n", "expected_output": "5"},
+        {"stdin": "xyz\n", "expected_output": "0"}
+      ]
+    },
+    {
+      "external_id": "mbpp_py_008",
+      "language_slug": "python",
+      "topic_slug": "dictionaries",
+      "question_type": "coding",
+      "difficulty": "intermediate",
+      "source": "mbpp_curated",
+      "title": "Most Frequent Word",
+      "prompt": "Read a single line of lowercase space-separated words. Print the word with the highest frequency (ties broken alphabetically).",
+      "starter_code": "words = input().split()\nfreq = {}\n# Count frequencies and print the winner\n",
+      "correct_answer": "words = input().split()\nfreq = {}\nfor w in words:\n    freq[w] = freq.get(w, 0) + 1\nprint(sorted(freq.items(), key=lambda x: (-x[1], x[0]))[0][0])",
+      "explanation": "Use dict.get(w, 0) + 1 to count occurrences, then sort by (-count, word) to break ties alphabetically.",
+      "hints": ["Use freq.get(w, 0) + 1 to avoid KeyError.", "Sort items by (-count, word)."],
+      "test_cases": [
+        {"stdin": "apple banana apple cherry banana apple\n", "expected_output": "apple"},
+        {"stdin": "dog cat cat dog\n", "expected_output": "cat"}
+      ]
+    }
+  ]
+}

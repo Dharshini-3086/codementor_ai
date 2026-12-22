@@ -1,0 +1,16 @@
+.env
+__pycache__/
+*.pyc
+venv/
+.venv/
+*.db
+*.sqlite3
+.pytest_cache/
+.mypy_cache/
+dist/
+build/
+node_modules/
+data/chroma/
+*.sqlite
+*.sqlite3
+*.db
